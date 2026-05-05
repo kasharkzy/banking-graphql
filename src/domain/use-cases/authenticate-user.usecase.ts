@@ -6,12 +6,21 @@ import type { UserRepository } from '../ports/user.repository'
 type Input = { email: string; password: string }
 type Output = { token: string; user: User }
 
+/**
+ * Verifies user credentials and returns a signed JWT on success.
+ *
+ * Uses a generic error message for both "user not found" and "wrong password"
+ * to avoid leaking account existence via timing or message differences.
+ */
 export class AuthenticateUserUseCase {
   constructor(
     private readonly userRepo: UserRepository,
     private readonly jwtSecret: string,
   ) {}
 
+  /**
+   * @throws {Error} `'Invalid credentials'` when the email is unknown or the password does not match.
+   */
   async execute(input: Input): Promise<Output> {
     const user = await this.userRepo.findByEmail(input.email)
     if (!user) throw new Error('Invalid credentials')

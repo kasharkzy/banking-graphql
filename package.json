@@ -7,7 +7,14 @@
     "dev": "bun --watch src/main.ts",
     "start": "bun src/main.ts",
     "typecheck": "tsc --noEmit",
-    "test": "bun test",
+    "test": "vitest --run",
+    "test:unit": "vitest --run --project unit",
+    "test:e2e": "vitest --run --project e2e",
+    "test:cov": "vitest --run --coverage",
+    "test:watch": "vitest",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check --write .",
     "db:generate": "bunx prisma generate",
     "db:push": "bunx prisma db push"
   },
@@ -19,10 +26,13 @@
     "hono": "^4.12.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.4.14",
     "@faker-js/faker": "^10.4.0",
     "@types/bcryptjs": "^2.4.6",
+    "@vitest/coverage-v8": "^4.1.5",
     "bun-types": "^1.3.13",
     "prisma": "^6.0.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.5"
   }
 }
