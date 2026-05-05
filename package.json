@@ -1,0 +1,28 @@
+{
+  "name": "banking-graphql",
+  "version": "1.0.0",
+  "module": "src/main.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/main.ts",
+    "start": "bun src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "db:generate": "bunx prisma generate",
+    "db:push": "bunx prisma db push"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.0.0",
+    "bcryptjs": "^2.4.3",
+    "graphql": "^16.9.0",
+    "graphql-yoga": "^5.10.0",
+    "hono": "^4.12.0"
+  },
+  "devDependencies": {
+    "@faker-js/faker": "^10.4.0",
+    "@types/bcryptjs": "^2.4.6",
+    "bun-types": "^1.3.13",
+    "prisma": "^6.0.0",
+    "typescript": "^5.7.0"
+  }
+}
