@@ -5,6 +5,10 @@ import type { UserRepository } from '../ports/user.repository'
 
 type Input = { fromUserId: string; toUserId: string; amount: number }
 
+/**
+ * Atomically moves funds from one user's account to another and records the
+ * transfer transaction.
+ */
 export class TransferFundsUseCase {
   constructor(
     private readonly userRepo: UserRepository,
@@ -12,6 +16,14 @@ export class TransferFundsUseCase {
     private readonly transactionRepo: TransactionRepository,
   ) {}
 
+  /**
+   * @throws {Error} `'Amount must be positive'` when `amount` is zero or negative.
+   * @throws {Error} `'Cannot transfer to yourself'` when sender and receiver are the same user.
+   * @throws {Error} `'Destination user not found'` when the target user does not exist.
+   * @throws {Error} `'Sender account not found'` when the sender has no account.
+   * @throws {Error} `'Destination account not found'` when the receiver has no account.
+   * @throws {Error} `'Insufficient balance'` when the sender's balance is lower than `amount`.
+   */
   async execute(input: Input): Promise<Transaction> {
     if (input.amount <= 0) throw new Error('Amount must be positive')
     if (input.fromUserId === input.toUserId) throw new Error('Cannot transfer to yourself')

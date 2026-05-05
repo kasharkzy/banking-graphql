@@ -4,12 +4,17 @@ import type { TransactionRepository } from '../ports/transaction.repository'
 
 type Input = { userId: string; amount: number }
 
+/** Credits funds to the user's account and records the deposit transaction. */
 export class CreateDepositUseCase {
   constructor(
     private readonly accountRepo: AccountRepository,
     private readonly transactionRepo: TransactionRepository,
   ) {}
 
+  /**
+   * @throws {Error} `'Amount must be positive'` when `amount` is zero or negative.
+   * @throws {Error} `'Account not found'` when the user has no associated account.
+   */
   async execute(input: Input): Promise<Account> {
     if (input.amount <= 0) throw new Error('Amount must be positive')
 

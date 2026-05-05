@@ -5,12 +5,19 @@ import type { AccountRepository } from '../ports/account.repository'
 
 type Input = { name: string; email: string; password: string }
 
+/**
+ * Registers a new user and automatically creates an associated bank account
+ * with a zero balance.
+ */
 export class CreateUserUseCase {
   constructor(
     private readonly userRepo: UserRepository,
     private readonly accountRepo: AccountRepository,
   ) {}
 
+  /**
+   * @throws {Error} `'Email already in use'` when the email is already registered.
+   */
   async execute(input: Input): Promise<User> {
     const existing = await this.userRepo.findByEmail(input.email)
     if (existing) throw new Error('Email already in use')
